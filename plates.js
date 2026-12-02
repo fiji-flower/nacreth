@@ -1,20 +1,20 @@
 /* Diagram labels for the supplied plates, keyed by artwork id
    (the seed's `image` field), so labels follow the picture, not the record.
    Coordinates are in the artwork's 1000 x 667 space: x/y is the text baseline,
-   `to` is the part being labelled, and `pan` is the nudge (in those same units)
-   the label takes toward its part while it is highlighted.
+   `to` is the part being labelled, and `pan` is the nudge (in screen pixels,
+   applied as a CSS transform) the label takes toward its part while highlighted.
    Rendered by plateSvg() in app.js; styled in styles.css. */
 window.NACRETH_PLATES = {
   petalworm: [
     { text: 'SENSORY FILAMENTS', x: 48, y: 258, align: 'left', to: [62, 196], pan: [0, -7] },
     { text: 'PETAL-LIKE FOLDS', x: 952, y: 210, align: 'right', to: [560, 187], pan: [-8, -4] },
-    { text: 'ATTACHMENT DISC', x: 700, y: 338, align: 'left', to: [668, 389], pan: [-5, 8] }
+    { text: 'ATTACHMENT DISC', x: 952, y: 338, align: 'right', to: [668, 389], pan: [-5, 8] }
   ],
   'echo-fungus': [
     { text: 'FRUITING BODY', x: 952, y: 154, align: 'right', to: [706, 127], pan: [-8, -5] },
     { text: 'FINE STALKS', x: 48, y: 244, align: 'left', to: [259, 246], pan: [7, 0] },
     { text: 'LUMINOUS THREADS', x: 48, y: 364, align: 'left', to: [303, 316], pan: [7, -4] },
-    { text: 'MANGROVE ROOT', x: 700, y: 440, align: 'left', to: [515, 462], pan: [-7, 5] }
+    { text: 'MANGROVE ROOT', x: 952, y: 440, align: 'right', to: [515, 462], pan: [-7, 5] }
   ],
   bloomleech: [
     { text: 'FEEDING FILAMENTS', x: 48, y: 300, align: 'left', to: [370, 295], pan: [7, -3] },
@@ -63,7 +63,7 @@ window.NACRETH_PLATES = {
     { text: 'RIBBON BLADES', x: 48, y: 170, align: 'left', to: [300, 120], pan: [6, -3] },
     { text: 'FLEXIBLE STALK', x: 48, y: 400, align: 'left', to: [470, 350], pan: [7, 2] },
     { text: 'HOLDFAST ROOTS', x: 48, y: 560, align: 'left', to: [400, 555], pan: [7, 3] },
-    { text: 'MIRRORED EDGES', x: 952, y: 160, align: 'right', to: [920, 170], pan: [-6, 2] },
+    { text: 'MIRRORED EDGES', x: 952, y: 120, align: 'right', to: [940, 165], pan: [-6, 2] },
     { text: 'BLADE TIPS', x: 952, y: 300, align: 'right', to: [900, 250], pan: [-6, -3] }
   ],
   crownthorn: [
@@ -90,7 +90,7 @@ window.NACRETH_PLATES = {
     { text: 'CAUDAL FIN', x: 952, y: 440, align: 'right', to: [600, 430], pan: [-6, 2] }
   ],
   shelltower: [
-    { text: 'FACETED CREST', x: 48, y: 150, align: 'left', to: [600, 180], pan: [6, 3] },
+    { text: 'FACETED CREST', x: 48, y: 200, align: 'left', to: [600, 180], pan: [6, 3] },
     { text: 'SENSORY TENDRILS', x: 48, y: 500, align: 'left', to: [140, 400], pan: [4, -6] },
     { text: 'OPALESCENT SHELL', x: 48, y: 300, align: 'left', to: [320, 310], pan: [7, 1] },
     { text: 'EPIBIONT GARDEN', x: 952, y: 120, align: 'right', to: [700, 222], pan: [-6, 4] },
