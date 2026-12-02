@@ -2,7 +2,7 @@
 const STORAGE_KEY='nacreth-living-atlas-v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
 let storageIssue=false;
-const ART_REVISION=3;
+const ART_REVISION=4;
 let state=clone(window.NACRETH_SEED);
 state.artRevision=ART_REVISION;
 function migrateArt(){
@@ -15,6 +15,11 @@ function migrateArt(){
     s.image=seed.image;
     if(seed.alt)s.alt=seed.alt;
   };
+  const adoptText=(id,field,from)=>{
+    const s=state.species.find(x=>x.id===id),seed=seeds.find(x=>x.id===id);
+    if(!s||!seed||s[field]!==from)return;
+    s[field]=seed[field];
+  };
   if(rev<2)['petalworm','echo-fungus'].forEach(id=>{
     const s=state.species.find(x=>x.id===id),seed=seeds.find(x=>x.id===id);
     if(!s||!seed)return;
@@ -25,6 +30,21 @@ function migrateArt(){
     adopt('hollow-orchid','hollow-orchid');
     adopt('bloomleech','hollow-orchid');
     adopt('mindlace','lucent-bloom');
+  }
+  if(rev<4){
+    adopt('shelltower','shelltower');
+    adoptText('shelltower','anatomy','Jointed support limbs and a layered mineral shell; precise classification unresolved.');
+    adoptText('shelltower','visual','Faceted lilac carapace, dark articulated legs, opalescent plates');
+    adoptText('shelltower','size','0.2–1 m · proposed');
+    adopt('crown-jelly','crown-jelly');
+    adoptText('crown-jelly','anatomy','Transparent bell; fine feeding curtains; localized light-producing tissues.');
+    adoptText('crown-jelly','visual','Opal bell, violet trailing threads, small warm light nodes');
+    adoptText('crown-jelly','science','A reef form appears in the art. The abyssal population is a new ecological proposal and requires pressure adaptations.');
+    adoptText('crown-jelly','source','Nacreth: Xenobiology Archive; lagoon and expedition artwork.');
+    adopt('vent-mat','vent-mat');
+    adopt('vent-mat','abyss');
+    adoptText('vent-mat','visual','Thin violet-silver films across vent rock');
+    adoptText('vent-mat','visual','Thin violet-silver films; landscape reference only');
   }
   state.artRevision=ART_REVISION;
   return true;

@@ -36,5 +36,26 @@ window.NACRETH_PLATES = {
     { text: 'FILAMENT NETWORK', x: 48, y: 400, align: 'left', to: [420, 400], pan: [7, 2] },
     { text: 'LUMINOUS CORE', x: 952, y: 320, align: 'right', to: [520, 325], pan: [-7, 1] },
     { text: 'EXTRUDING HYPHAE', x: 952, y: 190, align: 'right', to: [680, 150], pan: [-7, -4] }
+  ],
+  shelltower: [
+    { text: 'FACETED CREST', x: 48, y: 150, align: 'left', to: [600, 180], pan: [6, 3] },
+    { text: 'SENSORY TENDRILS', x: 48, y: 500, align: 'left', to: [140, 400], pan: [4, -6] },
+    { text: 'OPALESCENT SHELL', x: 48, y: 300, align: 'left', to: [320, 310], pan: [7, 1] },
+    { text: 'EPIBIONT GARDEN', x: 952, y: 120, align: 'right', to: [700, 222], pan: [-6, 4] },
+    { text: 'ARTICULATED LEGS', x: 952, y: 430, align: 'right', to: [665, 420], pan: [-7, -3] },
+    { text: 'SPLAYED FEET', x: 952, y: 535, align: 'right', to: [810, 488], pan: [-5, -6] }
+  ],
+  'crown-jelly': [
+    { text: 'OPAL BELL', x: 952, y: 80, align: 'right', to: [570, 80], pan: [-7, 0] },
+    { text: 'LIGHT-ORGAN CROWN', x: 48, y: 190, align: 'left', to: [342, 140], pan: [7, -4] },
+    { text: 'FEEDING CURTAINS', x: 48, y: 340, align: 'left', to: [430, 280], pan: [6, 5] },
+    { text: 'TRAILING THREADS', x: 952, y: 530, align: 'right', to: [800, 500], pan: [-6, -4] }
+  ],
+  'vent-mat': [
+    { text: 'DISPERSAL FRAGMENTS', x: 48, y: 250, align: 'left', to: [200, 184], pan: [4, -5] },
+    { text: 'IRIDESCENT MAT', x: 48, y: 380, align: 'left', to: [300, 320], pan: [7, -3] },
+    { text: 'ROCK SUBSTRATE', x: 48, y: 570, align: 'left', to: [200, 490], pan: [6, -4] },
+    { text: 'MINERAL PLUME', x: 952, y: 60, align: 'right', to: [665, 50], pan: [-5, 3] },
+    { text: 'VENT CHIMNEY', x: 952, y: 180, align: 'right', to: [675, 150], pan: [-6, 2] }
   ]
 };
