@@ -14,7 +14,21 @@
 @media(max-width:760px){.sidebar{visibility:hidden}.sidebar.open{visibility:visible}}
 .food-node text{font-size:16px}.tree-node text{font-size:16px}.tree-node .tree-sub{font-size:12px}.food-edge{stroke:#ad9ad29e}.food-edge.parasitic{stroke:#ce8eb5a3}
 
-/* Supplied anatomical plates: the species sheet shows the whole 3:2 diagram,
-   never the usual 280 px crop. Cards keep the clean portrait. */
+/* Supplied anatomical plates: cards and the species sheet show the artwork at
+   its own 3:2 ratio, so the live labels are never cropped or squeezed. */
+.card-art,.compact .card-art{height:auto;aspect-ratio:3/2}
 .detail-art.plate{height:auto;aspect-ratio:3/2}
-.plate-link{display:block;height:100%;cursor:zoom-in}
+.plate-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.plate-item{--px:0px;--py:0px}
+.plate-hit{fill:transparent;pointer-events:all;cursor:pointer}
+.plate-leader,.plate-dot,.plate-ring{pointer-events:none}
+.plate-leader{stroke:rgba(247,239,226,.6);stroke-width:1.3;stroke-linecap:round;transition:stroke .25s,stroke-width .25s}
+.plate-text{fill:#f7efe2;font-family:Atlas,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:21px;font-weight:500;letter-spacing:.115em;paint-order:stroke;stroke:rgba(9,6,16,.5);stroke-width:3px;stroke-linejoin:round;opacity:.94;transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.2,.8,.2,1),fill .3s,opacity .3s,filter .3s;pointer-events:auto;cursor:pointer}
+.plate-ring{fill:none;stroke:rgba(224,193,255,.95);stroke-width:1.8;opacity:0;transform-box:fill-box;transform-origin:center}
+.plate-svg.focus .plate-text{opacity:.45}
+.plate-item:hover .plate-text,.plate-item.is-active .plate-text{opacity:1;fill:#fff;transform:translate(var(--px),var(--py)) scale(1.55);filter:drop-shadow(0 0 6px rgba(233,208,255,.95)) drop-shadow(0 0 16px rgba(196,156,255,.6));animation:plate-pulse 1.7s ease-in-out infinite}
+.plate-item:hover .plate-leader,.plate-item.is-active .plate-leader{stroke:rgba(255,249,238,.95);stroke-width:1.9}
+.plate-item:hover .plate-dot,.plate-item.is-active .plate-dot{fill:#fff}
+.plate-item:hover .plate-ring,.plate-item.is-active .plate-ring{animation:plate-ring 1.7s ease-out infinite}
+@keyframes plate-pulse{0%,100%{opacity:.78}50%{opacity:1}}
+@keyframes plate-ring{0%{transform:scale(.5);opacity:.9}70%{transform:scale(3.4);opacity:0}100%{opacity:0}}
