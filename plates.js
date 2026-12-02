@@ -46,7 +46,7 @@ window.NACRETH_PLATES = {
     { text: 'GOLDEN VENATION', x: 952, y: 320, align: 'right', to: [720, 190], pan: [-7, -4] }
   ],
   'prism-drifter': [
-    { text: 'DORSAL SAIL', x: 48, y: 180, align: 'left', to: [345, 170], pan: [6, -4] },
+    { text: 'DORSAL SAIL', x: 48, y: 180, align: 'left', to: [380, 140], pan: [6, -4] },
     { text: 'IRIDESCENT SCALES', x: 48, y: 320, align: 'left', to: [450, 270], pan: [7, -3] },
     { text: 'PECTORAL FIN', x: 48, y: 460, align: 'left', to: [540, 390], pan: [7, 4] },
     { text: 'SENSORY BARBELS', x: 952, y: 120, align: 'right', to: [760, 170], pan: [-7, 4] },
