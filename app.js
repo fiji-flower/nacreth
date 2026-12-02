@@ -15,9 +15,53 @@ const findSpecies=id=>state.species.find(s=>s.id===id);
 const findBiome=id=>state.biomes.find(b=>b.id===id);
 const badge=(text,kind='')=>`<span class="badge ${kind||({'Confirmed':'confirmed','Speculative':'speculative','In progress':'inprogress','High':'high','Extreme':'extreme','Low':'low'}[text]||'')}">${text==='Confirmed'?ic('check'):''}${e(text)}</span>`;
 const img=(name,cls='',alt='')=>`<img src="assets/${e(name)}.webp" class="${cls}" alt="${e(alt)}" loading="lazy">`;
+const PLATE_W=1000,PLATE_H=667,PLATE_HIT=56,PLATE_RING=7,PLATE_DOT=3.6;
 const plateLabels=id=>(window.NACRETH_PLATES||{})[id];
-function plateSvg(s){const labels=plateLabels(s.id);if(!labels)return'';return `<svg class="plate-svg" viewBox="0 0 1000 667" aria-hidden="true">${labels.map(l=>`<g class="plate-item" data-ax="${l.to[0]}" data-ay="${l.to[1]}" style="--px:${l.pan[0]}px;--py:${l.pan[1]}px"><circle class="plate-hit" cx="${l.to[0]}" cy="${l.to[1]}" r="56"/><line class="plate-leader" x1="${l.x}" y1="${l.y}" x2="${l.to[0]}" y2="${l.to[1]}"/><circle class="plate-ring" cx="${l.to[0]}" cy="${l.to[1]}" r="7"/><circle class="plate-dot" cx="${l.to[0]}" cy="${l.to[1]}" r="3.6"/><text class="plate-text" x="${l.x}" y="${l.y}" text-anchor="${l.align==='right'?'end':'start'}" style="transform-origin:${l.align==='right'||l.x>=500?'right':'left'} center">${e(l.text)}</text></g>`).join('')}</svg>`;}
-function initPlates(){document.querySelectorAll('.plate-svg').forEach(svg=>{svg.querySelectorAll('.plate-item').forEach(g=>{const t=g.querySelector('.plate-text'),ln=g.querySelector('.plate-leader');if(!t||!ln)return;const b=t.getBBox();if(!b.width)return;const ax=+g.dataset.ax,ay=+g.dataset.ay,pad=5;let x1=Math.min(Math.max(ax,b.x+pad),b.x+b.width-pad),y1=Math.min(Math.max(ay,b.y-pad),b.y+b.height+pad);if(ay<b.y)y1=b.y-7;else if(ay>b.y+b.height)y1=b.y+b.height+7;else if(ax<b.x)x1=b.x-9;else x1=b.x+b.width+9;const dx=ax-x1,dy=ay-y1,d=Math.hypot(dx,dy)||1;ln.setAttribute('x1',x1.toFixed(1));ln.setAttribute('y1',y1.toFixed(1));ln.setAttribute('x2',(ax-dx/d*7).toFixed(1));ln.setAttribute('y2',(ay-dy/d*7).toFixed(1));g.addEventListener('pointerenter',()=>svg.classList.add('focus'));g.addEventListener('pointerleave',()=>svg.classList.remove('focus'));});});}
+function plateSvg(s){
+  const labels=plateLabels(s.id);
+  if(!labels)return'';
+  const items=labels.map(l=>{
+    const [ax,ay]=l.to,[px,py]=l.pan;
+    const grow=l.align==='right'||l.x>PLATE_W/2?'right':'left';
+    const anchor=l.align==='right'?'end':'start';
+    return `<g class="plate-item" data-ax="${ax}" data-ay="${ay}" style="--px:${px}px;--py:${py}px">`
+      +`<circle class="plate-hit" cx="${ax}" cy="${ay}" r="${PLATE_HIT}"/>`
+      +`<line class="plate-leader" x1="${l.x}" y1="${l.y}" x2="${ax}" y2="${ay}"/>`
+      +`<circle class="plate-ring" cx="${ax}" cy="${ay}" r="${PLATE_RING}"/>`
+      +`<circle class="plate-dot" cx="${ax}" cy="${ay}" r="${PLATE_DOT}"/>`
+      +`<text class="plate-text" x="${l.x}" y="${l.y}" text-anchor="${anchor}" style="transform-origin:${grow} center">${e(l.text)}</text>`
+      +`</g>`;
+  }).join('');
+  return `<svg class="plate-svg" viewBox="0 0 ${PLATE_W} ${PLATE_H}" aria-hidden="true">${items}</svg>`;
+}
+function leaderStart(b,ax,ay){
+  const pad=5,gap=7,edge=9;
+  const x=Math.min(Math.max(ax,b.x+pad),b.x+b.width-pad);
+  const y=Math.min(Math.max(ay,b.y-pad),b.y+b.height+pad);
+  if(ay<b.y)return[x,b.y-gap];
+  if(ay>b.y+b.height)return[x,b.y+b.height+gap];
+  return[ax<b.x?b.x-edge:b.x+b.width+edge,y];
+}
+function initPlates(){
+  document.querySelectorAll('.plate-svg').forEach(svg=>{
+    const focus=on=>svg.classList.toggle('focus',on);
+    svg.querySelectorAll('.plate-item').forEach(g=>{
+      const text=g.querySelector('.plate-text'),line=g.querySelector('.plate-leader');
+      if(!text||!line)return;
+      const b=text.getBBox();
+      if(!b.width)return;
+      const ax=+g.dataset.ax,ay=+g.dataset.ay;
+      const [x1,y1]=leaderStart(b,ax,ay);
+      const len=Math.hypot(ax-x1,ay-y1)||1;
+      line.setAttribute('x1',x1.toFixed(1));
+      line.setAttribute('y1',y1.toFixed(1));
+      line.setAttribute('x2',(ax-(ax-x1)/len*7).toFixed(1));
+      line.setAttribute('y2',(ay-(ay-y1)/len*7).toFixed(1));
+      g.addEventListener('pointerenter',()=>focus(true));
+      g.addEventListener('pointerleave',()=>focus(false));
+    });
+  });
+}
 const unique=key=>[...new Set(state.species.map(s=>s[key]).filter(Boolean))].sort();
 function validState(s){
  if(!s||s.version!==1||!['species','biomes','lineages','questions','expeditions','culture','completedTasks'].every(k=>Array.isArray(s[k]))||!s.planet||!s.taskNotes||!s.taskChecks)return false;
@@ -111,6 +155,7 @@ window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)));
 window.addEventListener('storage',ev=>{if(ev.key===STORAGE_KEY&&ev.newValue){try{const s=JSON.parse(ev.newValue);if(validState(s)){state=s;if(!document.querySelector('dialog'))shell();toast('Archive updated from another tab.');}}catch{}}});
 ui.view=navs.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'overview';
 shell();
+if(document.fonts)document.fonts.ready.then(initPlates);
 if(storageIssue)toast('A saved archive could not be loaded. Export any working changes before leaving.');
 
 function createTaskFromIdea(id){const s=findSpecies(id);if(!s?.unfinished)return;const existing=state.questions.find(q=>q.species===id&&!completed(q));if(existing){if(blockers(existing).length){closeDialog();navigate('research');toast('An existing question covers this organism. Resolve its prerequisite first.');}else taskDetail(existing.id);return;}const q={id:idFor('q'),title:'Resolve '+s.name+'’s missing detail',category:'Ecology',species:id,biome:s.biome,priority:state.questions.reduce((m,q)=>Math.max(m,q.priority),0)+1,dependsOn:[],status:'Open',description:s.unfinished,steps:['Write one concrete decision about the unfinished detail.','Connect it to '+(findBiome(s.biome)?.short||'its habitat')+' and '+s.role.toLowerCase()+' needs.','Record the cost, limitation, or uncertainty of that choice.'],deliverable:'A specific design decision, its ecological reason, and one limit. Then update the '+s.name+' entry.'};if(s.biome==='violet-abyss'&&state.questions.some(x=>x.id==='q-energy'&&!completed(x)))q.dependsOn=['q-energy'];state.questions.push(q);persist();questionForm(q.id);toast('Focused question created. Refine the steps and save.');}
