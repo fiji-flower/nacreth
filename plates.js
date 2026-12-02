@@ -75,10 +75,10 @@ window.NACRETH_PLATES = {
   ],
   vesperid: [
     { text: 'CRANIAL FINS', x: 48, y: 170, align: 'left', to: [450, 90], pan: [6, -4] },
-    { text: 'LUMINOUS TRACERY', x: 48, y: 340, align: 'left', to: [495, 210], pan: [7, -3] },
+    { text: 'LUMINOUS TRACERY', x: 48, y: 340, align: 'left', to: [520, 195], pan: [7, -3] },
     { text: 'FINNED FEET', x: 48, y: 560, align: 'left', to: [470, 590], pan: [6, 4] },
     { text: 'SENSORY TENDRILS', x: 952, y: 190, align: 'right', to: [590, 165], pan: [-7, 3] },
-    { text: 'MERCURY ORNAMENTS', x: 952, y: 280, align: 'right', to: [520, 250], pan: [-6, 4] },
+    { text: 'MERCURY ORNAMENTS', x: 952, y: 280, align: 'right', to: [505, 245], pan: [-6, 4] },
     { text: 'TRANSLUCENT DRAPERY', x: 952, y: 440, align: 'right', to: [610, 390], pan: [-7, 3] }
   ],
   'mirror-lurker': [
