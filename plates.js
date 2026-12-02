@@ -42,14 +42,14 @@ window.NACRETH_PLATES = {
     { text: 'SENSORY TENDRILS', x: 48, y: 500, align: 'left', to: [140, 400], pan: [4, -6] },
     { text: 'OPALESCENT SHELL', x: 48, y: 300, align: 'left', to: [320, 310], pan: [7, 1] },
     { text: 'EPIBIONT GARDEN', x: 952, y: 120, align: 'right', to: [700, 222], pan: [-6, 4] },
-    { text: 'ARTICULATED LEGS', x: 952, y: 430, align: 'right', to: [665, 420], pan: [-7, -3] },
-    { text: 'SPLAYED FEET', x: 952, y: 535, align: 'right', to: [810, 488], pan: [-5, -6] }
+    { text: 'ARTICULATED LEGS', x: 952, y: 400, align: 'right', to: [665, 420], pan: [-7, -3] },
+    { text: 'SPLAYED FEET', x: 952, y: 470, align: 'right', to: [810, 488], pan: [-5, -6] }
   ],
   'crown-jelly': [
     { text: 'OPAL BELL', x: 952, y: 80, align: 'right', to: [570, 80], pan: [-7, 0] },
     { text: 'LIGHT-ORGAN CROWN', x: 48, y: 190, align: 'left', to: [342, 140], pan: [7, -4] },
     { text: 'FEEDING CURTAINS', x: 48, y: 340, align: 'left', to: [430, 280], pan: [6, 5] },
-    { text: 'TRAILING THREADS', x: 952, y: 530, align: 'right', to: [800, 500], pan: [-6, -4] }
+    { text: 'TRAILING THREADS', x: 952, y: 470, align: 'right', to: [800, 500], pan: [-6, -4] }
   ],
   'vent-mat': [
     { text: 'DISPERSAL FRAGMENTS', x: 48, y: 250, align: 'left', to: [200, 184], pan: [4, -5] },
