@@ -37,6 +37,28 @@ window.NACRETH_PLATES = {
     { text: 'LUMINOUS CORE', x: 952, y: 320, align: 'right', to: [520, 325], pan: [-7, 1] },
     { text: 'EXTRUDING HYPHAE', x: 952, y: 190, align: 'right', to: [680, 150], pan: [-7, -4] }
   ],
+  'lucent-bloom': [
+    { text: 'LUMINOUS CORE', x: 48, y: 200, align: 'left', to: [510, 190], pan: [6, -4] },
+    { text: 'LEAF BLADES', x: 48, y: 360, align: 'left', to: [300, 340], pan: [6, 2] },
+    { text: 'ROOT FAN', x: 48, y: 560, align: 'left', to: [430, 560], pan: [7, 3] },
+    { text: 'PETAL LOBES', x: 952, y: 120, align: 'right', to: [690, 110], pan: [-7, -4] },
+    { text: 'BULB-TIPPED STAMENS', x: 952, y: 220, align: 'right', to: [575, 160], pan: [-6, 4] },
+    { text: 'GOLDEN VENATION', x: 952, y: 320, align: 'right', to: [720, 190], pan: [-7, -4] }
+  ],
+  'prism-drifter': [
+    { text: 'DORSAL SAIL', x: 48, y: 180, align: 'left', to: [345, 170], pan: [6, -4] },
+    { text: 'IRIDESCENT SCALES', x: 48, y: 320, align: 'left', to: [450, 270], pan: [7, -3] },
+    { text: 'PECTORAL FIN', x: 48, y: 460, align: 'left', to: [540, 390], pan: [7, 4] },
+    { text: 'SENSORY BARBELS', x: 952, y: 120, align: 'right', to: [760, 170], pan: [-7, 4] },
+    { text: 'FILTER COMBS', x: 952, y: 300, align: 'right', to: [900, 315], pan: [-6, 2] }
+  ],
+  veilmouth: [
+    { text: 'ORAL VEIL', x: 48, y: 170, align: 'left', to: [100, 160], pan: [5, -5] },
+    { text: 'FILTRATION COMBS', x: 48, y: 360, align: 'left', to: [255, 300], pan: [7, -3] },
+    { text: 'PHOTOPHORE ROWS', x: 952, y: 220, align: 'right', to: [640, 285], pan: [-7, -3] },
+    { text: 'DORSAL RIBBON', x: 952, y: 120, align: 'right', to: [700, 150], pan: [-7, -4] },
+    { text: 'CAUDAL FIN', x: 952, y: 420, align: 'right', to: [850, 430], pan: [-6, 3] }
+  ],
   shelltower: [
     { text: 'FACETED CREST', x: 48, y: 150, align: 'left', to: [600, 180], pan: [6, 3] },
     { text: 'SENSORY TENDRILS', x: 48, y: 500, align: 'left', to: [140, 400], pan: [4, -6] },

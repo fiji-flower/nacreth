@@ -2,7 +2,7 @@
 const STORAGE_KEY='nacreth-living-atlas-v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
 let storageIssue=false;
-const ART_REVISION=5;
+const ART_REVISION=6;
 let state=clone(window.NACRETH_SEED);
 state.artRevision=ART_REVISION;
 function migrateArt(){
@@ -49,6 +49,22 @@ function migrateArt(){
   if(rev<5){
     adoptText('shelltower','size','8–14 m in art · feasibility unresolved');
     adoptText('shelltower','size','0.2–1 m · proposed');
+  }
+  if(rev<6){
+    const adoptPlateText=(id,field,from)=>{
+      const s=state.species.find(x=>x.id===id),seed=seeds.find(x=>x.id===id);
+      if(!s||!seed||s.image!==seed.image||s[field]!==from)return;
+      s[field]=seed[field];
+    };
+    adopt('lucent-bloom','lucent-bloom');
+    adoptPlateText('lucent-bloom','anatomy','Translucent petal membranes; nutrient-conducting roots; luminous gland clusters.');
+    adoptPlateText('lucent-bloom','visual','Pink-opal petals, bright central nodes, fine golden venation');
+    adopt('prism-drifter','prism-drifter');
+    adoptPlateText('prism-drifter','anatomy','Streamlined body; fine particle-filtering structures; reflective lateral scales.');
+    adoptPlateText('prism-drifter','visual','Pearl-blue body, pink fin edges, glasslike membranes');
+    adopt('veilmouth','leviathan');
+    adoptPlateText('veilmouth','anatomy','Expandable feeding chamber, recurved filtration filaments, flexible lateral fins, localized photophores.');
+    adoptPlateText('veilmouth','visual','Enormous petal-like maw, long inward filaments, transparent violet fins, ember-pink lights');
   }
   state.artRevision=ART_REVISION;
   return true;
