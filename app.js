@@ -3,7 +3,16 @@ const STORAGE_KEY='nacreth-living-atlas-v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
 let storageIssue=false;
 let state=clone(window.NACRETH_SEED);
-try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const parsed=JSON.parse(saved);if(validState(parsed))state=parsed;else storageIssue=true;}}catch{storageIssue=true;}
+function syncSeedArt(){
+  const byId=Object.fromEntries((window.NACRETH_SEED?.species||[]).map(s=>[s.id,s]));
+  state.species.forEach(s=>{
+    const seed=byId[s.id];
+    if(!seed)return;
+    if(seed.image)s.image=seed.image;
+    if(seed.alt)s.alt=seed.alt;
+  });
+}
+try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const parsed=JSON.parse(saved);if(validState(parsed)){state=parsed;syncSeedArt();}else storageIssue=true;}}catch{storageIssue=true;}
 let ui={view:'overview',search:'',biome:'all',role:'all',status:'all',lineage:'all',danger:'all',relationship:'all',strategy:'all',lens:'all',traits:'',advanced:false,selectedBiome:'violet-abyss',selectedLineage:'Lumenae',graph:'lineage',compare:['vesperid','veilmouth'],queueTab:'open',mobileNav:false};
 let pendingImport=null;
 const app=document.querySelector('#app');
@@ -129,7 +138,7 @@ const actions={
  'close-dialog':closeDialog,'new-species':()=>speciesForm(),'new-question':()=>questionForm(),'new-expedition':()=>expeditionForm(),'new-culture':()=>cultureForm(),
  'advanced':()=>{ui.advanced=!ui.advanced;shell();},'clear-filters':clearFilters,'backup':backupDialog,'export':exportArchive,'import':()=>document.querySelector('#import-input').click(),'planet':planetForm,'search':searchDialog,
  'mobile-nav':()=>{ui.mobileNav=!ui.mobileNav;shell();if(ui.mobileNav)document.querySelector('.nav-item')?.focus();},'close-nav':()=>{ui.mobileNav=false;shell();},
- 'confirm-import':()=>{if(!pendingImport)return;state=pendingImport;pendingImport=null;persist();ui.selectedBiome=state.biomes[0].id;ui.selectedLineage=state.lineages[0].id;ui.compare=state.species.slice(0,2).map(s=>s.id);clearFilters();closeDialog();toast('Archive restored on this device.');},
+ 'confirm-import':()=>{if(!pendingImport)return;state=pendingImport;pendingImport=null;syncSeedArt();persist();ui.selectedBiome=state.biomes[0].id;ui.selectedLineage=state.lineages[0].id;ui.compare=state.species.slice(0,2).map(s=>s.id);clearFilters();closeDialog();toast('Archive restored on this device.');},
  'references':()=>dialog('Original visual references',`<p class="form-intro">These are your original concept images. Scientific-sounding captions within the artwork are creative proposals, not verified facts. Conflicting details belong in the research queue.</p><div class="reference-gallery">${[['vesperid-reference','The Vesperids of Andromeda'],['xenobiology','Nacreth: Xenobiology Archive'],['field-guide','Predators & Parasites Field Guide'],['lagoon','Bioluminescent Lagoon'],['abyss','Beneath the Veilmouth Leviathan']].map(([id,t])=>`<figure><a href="assets/${id}.webp" target="_blank" rel="noopener">${img(id,'',t)}</a><figcaption>${t}</figcaption></figure>`).join('')}</div>`,'wide-modal')
 };
 document.addEventListener('click',ev=>{const g=ev.target.closest?.('.plate-item');if(g&&g.querySelector('.plate-text')){ev.preventDefault();const on=g.classList.contains('is-active');for(const x of g.parentElement.querySelectorAll('.plate-item.is-active'))x.classList.remove('is-active');if(!on)g.classList.add('is-active');return;}const el=ev.target.closest('button,a,[data-lineage],[data-species]');if(!el||el.disabled)return;
@@ -154,7 +163,7 @@ document.addEventListener('submit',ev=>{const f=ev.target;if(!f.id.endsWith('-fo
 });
 document.querySelector('#import-input').addEventListener('change',async ev=>{const file=ev.target.files[0];ev.target.value='';if(!file)return;if(file.size>8*1024*1024){toast('That file is too large. Choose an archive under 8 MB.');return;}try{const raw=JSON.parse(await file.text());const incoming=raw.format==='nacreth-atlas'?raw.data:raw;if(!validState(incoming))throw Error('Invalid format');pendingImport=incoming;dialog('Restore this archive?',`<p class="detail-lead">This backup contains ${incoming.species.length} organisms, ${incoming.expeditions.length} expeditions, and ${incoming.questions.length} questions.</p><div class="science-callout"><p>Restoring replaces the current archive on this browser. Export your current archive first if you want to keep both.</p></div><div class="modal-actions"><button class="button" data-action="export">Export current archive</button><button class="button primary" data-action="confirm-import">Restore backup</button></div>`);}catch{toast('This is not a valid Nacreth backup. Your current archive is unchanged.');}});
 window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)));
-window.addEventListener('storage',ev=>{if(ev.key===STORAGE_KEY&&ev.newValue){try{const s=JSON.parse(ev.newValue);if(validState(s)){state=s;if(!document.querySelector('dialog'))shell();toast('Archive updated from another tab.');}}catch{}}});
+window.addEventListener('storage',ev=>{if(ev.key===STORAGE_KEY&&ev.newValue){try{const s=JSON.parse(ev.newValue);if(validState(s)){state=s;syncSeedArt();if(!document.querySelector('dialog'))shell();toast('Archive updated from another tab.');}}catch{}}});
 ui.view=navs.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'overview';
 shell();
 if(document.fonts)document.fonts.ready.then(initPlates);
