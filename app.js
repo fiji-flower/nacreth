@@ -2,7 +2,7 @@
 const STORAGE_KEY='nacreth-living-atlas-v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
 let storageIssue=false;
-const ART_REVISION=6;
+const ART_REVISION=7;
 let state=clone(window.NACRETH_SEED);
 state.artRevision=ART_REVISION;
 function migrateArt(){
@@ -18,6 +18,11 @@ function migrateArt(){
   const adoptText=(id,field,from)=>{
     const s=state.species.find(x=>x.id===id),seed=seeds.find(x=>x.id===id);
     if(!s||!seed||s[field]!==from)return;
+    s[field]=seed[field];
+  };
+  const adoptPlateText=(id,field,from)=>{
+    const s=state.species.find(x=>x.id===id),seed=seeds.find(x=>x.id===id);
+    if(!s||!seed||s.image!==seed.image||s[field]!==from)return;
     s[field]=seed[field];
   };
   if(rev<2)['petalworm','echo-fungus'].forEach(id=>{
@@ -51,11 +56,6 @@ function migrateArt(){
     adoptText('shelltower','size','0.2–1 m · proposed');
   }
   if(rev<6){
-    const adoptPlateText=(id,field,from)=>{
-      const s=state.species.find(x=>x.id===id),seed=seeds.find(x=>x.id===id);
-      if(!s||!seed||s.image!==seed.image||s[field]!==from)return;
-      s[field]=seed[field];
-    };
     adopt('lucent-bloom','lucent-bloom');
     adoptPlateText('lucent-bloom','anatomy','Translucent petal membranes; nutrient-conducting roots; luminous gland clusters.');
     adoptPlateText('lucent-bloom','visual','Pink-opal petals, bright central nodes, fine golden venation');
@@ -65,6 +65,20 @@ function migrateArt(){
     adopt('veilmouth','leviathan');
     adoptPlateText('veilmouth','anatomy','Expandable feeding chamber, recurved filtration filaments, flexible lateral fins, localized photophores.');
     adoptPlateText('veilmouth','visual','Enormous petal-like maw, long inward filaments, transparent violet fins, ember-pink lights');
+  }
+  if(rev<7){
+    adopt('vesperid','vesperid');
+    adoptPlateText('vesperid','anatomy','Opalescent humanoid silhouette; swept petal-like cranial fins; delicate sensory tendrils; luminous skin tracery. Amphibious respiration is a proposal requiring further design.');
+    adoptPlateText('vesperid','visual','Pearl skin, violet-pink light, translucent swept crests, fine filaments, mercury ornament');
+    adopt('crownthorn','crownthorn');
+    adoptPlateText('crownthorn','anatomy','Lateral swimming membranes; retractable barbed feeding filaments; sensory crest.');
+    adoptPlateText('crownthorn','visual','Winglike translucent fins, thorned crown, pink-violet veins');
+    adopt('mirror-kelp','mirror-kelp');
+    adoptPlateText('mirror-kelp','anatomy','Broad membranes; flexible stalks; rock-gripping holdfasts.');
+    adoptPlateText('mirror-kelp','visual','Ribbon blades, mirrored silver edges, violet-green translucency');
+    adopt('mirror-lurker','mirror-lurker');
+    adoptPlateText('mirror-lurker','anatomy','Flexible body, protrusible jaws, layered reflective skin structures.');
+    adoptPlateText('mirror-lurker','visual','Liquid-metal flank, violet underside, narrow curved silhouette');
   }
   state.artRevision=ART_REVISION;
   return true;

@@ -59,6 +59,36 @@ window.NACRETH_PLATES = {
     { text: 'DORSAL RIBBON', x: 952, y: 120, align: 'right', to: [700, 150], pan: [-7, -4] },
     { text: 'CAUDAL FIN', x: 952, y: 420, align: 'right', to: [850, 430], pan: [-6, 3] }
   ],
+  'mirror-kelp': [
+    { text: 'RIBBON BLADES', x: 48, y: 170, align: 'left', to: [300, 120], pan: [6, -3] },
+    { text: 'FLEXIBLE STALK', x: 48, y: 400, align: 'left', to: [470, 350], pan: [7, 2] },
+    { text: 'HOLDFAST ROOTS', x: 48, y: 560, align: 'left', to: [400, 555], pan: [7, 3] },
+    { text: 'MIRRORED EDGES', x: 952, y: 160, align: 'right', to: [920, 170], pan: [-6, 2] },
+    { text: 'BLADE TIPS', x: 952, y: 300, align: 'right', to: [900, 250], pan: [-6, -3] }
+  ],
+  crownthorn: [
+    { text: 'CAUDAL FILAMENT', x: 48, y: 180, align: 'left', to: [90, 80], pan: [6, -4] },
+    { text: 'WINGLIKE PECTORAL FINS', x: 48, y: 320, align: 'left', to: [220, 300], pan: [7, 2] },
+    { text: 'THORNED CROWN', x: 952, y: 140, align: 'right', to: [620, 210], pan: [-7, 3] },
+    { text: 'PINK-VIOLET VEINS', x: 952, y: 300, align: 'right', to: [700, 280], pan: [-7, -2] },
+    { text: 'BARBED FEEDING FILAMENTS', x: 952, y: 480, align: 'right', to: [650, 400], pan: [-7, 4] }
+  ],
+  vesperid: [
+    { text: 'CRANIAL FINS', x: 48, y: 170, align: 'left', to: [450, 90], pan: [6, -4] },
+    { text: 'LUMINOUS TRACERY', x: 48, y: 340, align: 'left', to: [495, 210], pan: [7, -3] },
+    { text: 'FINNED FEET', x: 48, y: 560, align: 'left', to: [470, 590], pan: [6, 4] },
+    { text: 'SENSORY TENDRILS', x: 952, y: 190, align: 'right', to: [590, 165], pan: [-7, 3] },
+    { text: 'MERCURY ORNAMENTS', x: 952, y: 280, align: 'right', to: [520, 250], pan: [-6, 4] },
+    { text: 'TRANSLUCENT DRAPERY', x: 952, y: 440, align: 'right', to: [610, 390], pan: [-7, 3] }
+  ],
+  'mirror-lurker': [
+    { text: 'PROTRUSIBLE JAWS', x: 48, y: 220, align: 'left', to: [160, 280], pan: [6, 4] },
+    { text: 'SENSORY TENDRILS', x: 48, y: 360, align: 'left', to: [350, 330], pan: [7, 2] },
+    { text: 'VIOLET UNDERSIDE', x: 48, y: 500, align: 'left', to: [320, 300], pan: [6, 4] },
+    { text: 'DORSAL RIBBON', x: 952, y: 120, align: 'right', to: [620, 140], pan: [-7, 2] },
+    { text: 'REFLECTIVE FLANK', x: 952, y: 260, align: 'right', to: [450, 200], pan: [-7, -3] },
+    { text: 'CAUDAL FIN', x: 952, y: 440, align: 'right', to: [600, 430], pan: [-6, 2] }
+  ],
   shelltower: [
     { text: 'FACETED CREST', x: 48, y: 150, align: 'left', to: [600, 180], pan: [6, 3] },
     { text: 'SENSORY TENDRILS', x: 48, y: 500, align: 'left', to: [140, 400], pan: [4, -6] },
