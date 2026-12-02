@@ -13,3 +13,8 @@
 @media(max-width:480px){.heading-actions .button{font-size:.75rem}.page-heading{flex-wrap:wrap}.page-heading>div:first-child{flex:1;min-width:200px}.heading-actions{padding-top:23px}.page-heading h1{font-size:1.85rem}.stat span{font-size:.65rem}.compact .species-card-body>p{font-size:.8rem}.compact h3{font-size:.95rem}.system-card h3{font-size:.8rem}.system-card p{font-size:.75rem}.species-card-body>p{font-size:.85rem}.culture-anchor{display:block}.culture-portrait{height:220px;min-height:0;object-position:50% 25%}.culture-anchor>div{padding:23px}.culture-anchor h2{font-size:1.65rem}.culture-anchor p{font-size:1rem}.knowledge-card{padding:15px}.knowledge-card p{font-size:.875rem}.knowledge-card h3{font-size:1rem}.source-note p{font-size:1rem}.map-pin{font-size:.59rem}.map-pin>span{padding:4px 6px}.world-map{min-height:345px}.map-svg{height:345px}.modal-actions .button{font-size:.875rem}}
 @media(max-width:760px){.sidebar{visibility:hidden}.sidebar.open{visibility:visible}}
 .food-node text{font-size:16px}.tree-node text{font-size:16px}.tree-node .tree-sub{font-size:12px}.food-edge{stroke:#ad9ad29e}.food-edge.parasitic{stroke:#ce8eb5a3}
+
+/* Supplied anatomical plates: show the whole diagram in the detail sheet, and
+   keep species cards wide enough that their baked labels are never sliced. */
+.detail-art.plate{height:auto;aspect-ratio:3/2}
+@media(max-width:760px){.species-grid,.biome-species{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}}
