@@ -16,6 +16,7 @@ const findBiome=id=>state.biomes.find(b=>b.id===id);
 const badge=(text,kind='')=>`<span class="badge ${kind||({'Confirmed':'confirmed','Speculative':'speculative','In progress':'inprogress','High':'high','Extreme':'extreme','Low':'low'}[text]||'')}">${text==='Confirmed'?ic('check'):''}${e(text)}</span>`;
 const img=(name,cls='',alt='')=>`<img src="assets/${e(name)}.webp" class="${cls}" alt="${e(alt)}" loading="lazy">`;
 const PLATE_W=1000,PLATE_H=667,PLATE_HIT=56,PLATE_RING=7,PLATE_DOT=3.6;
+const LABEL_PAD=5,LEADER_GAP=7,LEADER_EDGE=9,ANCHOR_TRIM=7;
 const plateLabels=id=>(window.NACRETH_PLATES||{})[id];
 function plateSvg(s){
   const labels=plateLabels(s.id);
@@ -35,12 +36,11 @@ function plateSvg(s){
   return `<svg class="plate-svg" viewBox="0 0 ${PLATE_W} ${PLATE_H}" aria-hidden="true">${items}</svg>`;
 }
 function leaderStart(b,ax,ay){
-  const pad=5,gap=7,edge=9;
-  const x=Math.min(Math.max(ax,b.x+pad),b.x+b.width-pad);
-  const y=Math.min(Math.max(ay,b.y-pad),b.y+b.height+pad);
-  if(ay<b.y)return[x,b.y-gap];
-  if(ay>b.y+b.height)return[x,b.y+b.height+gap];
-  return[ax<b.x?b.x-edge:b.x+b.width+edge,y];
+  const x=Math.min(Math.max(ax,b.x+LABEL_PAD),b.x+b.width-LABEL_PAD);
+  const y=Math.min(Math.max(ay,b.y-LABEL_PAD),b.y+b.height+LABEL_PAD);
+  if(ay<b.y)return[x,b.y-LEADER_GAP];
+  if(ay>b.y+b.height)return[x,b.y+b.height+LEADER_GAP];
+  return[ax<b.x?b.x-LEADER_EDGE:b.x+b.width+LEADER_EDGE,y];
 }
 function initPlates(){
   document.querySelectorAll('.plate-svg').forEach(svg=>{
@@ -55,10 +55,12 @@ function initPlates(){
       const len=Math.hypot(ax-x1,ay-y1)||1;
       line.setAttribute('x1',x1.toFixed(1));
       line.setAttribute('y1',y1.toFixed(1));
-      line.setAttribute('x2',(ax-(ax-x1)/len*7).toFixed(1));
-      line.setAttribute('y2',(ay-(ay-y1)/len*7).toFixed(1));
+      line.setAttribute('x2',(ax-(ax-x1)/len*ANCHOR_TRIM).toFixed(1));
+      line.setAttribute('y2',(ay-(ay-y1)/len*ANCHOR_TRIM).toFixed(1));
+      if(g.dataset.wired)return;
+      g.dataset.wired='1';
       g.addEventListener('pointerenter',()=>focus(true));
-      g.addEventListener('pointerleave',()=>focus(false));
+      g.addEventListener('pointerleave',()=>{focus(false);if(matchMedia('(hover:hover)').matches)g.classList.remove('is-active');});
     });
   });
 }
@@ -86,7 +88,7 @@ function shell(){app.innerHTML=`<aside class="sidebar ${ui.mobileNav?'open':''}"
 function pageHead(kicker,title,desc,actions=''){return `<div class="page-heading"><div><p class="eyebrow">${kicker}</p><h1>${title}</h1><p class="page-description">${desc}</p></div><div class="heading-actions">${actions}</div></div>`;}
 function primary(label,action,icon='plus'){return `<button class="button primary" data-action="${action}">${ic(icon)}${label}</button>`;}
 function viewHTML(){return ({overview:overviewView,species:speciesView,biomes:biomesView,lineages:lineagesView,compare:compareView,expeditions:expeditionsView,research:researchView,culture:cultureView}[ui.view]||overviewView)();}
-function speciesCard(s,compact=false){return `<article class="species-card ${compact?'compact':''}"><button class="card-art" data-species="${e(s.id)}" aria-label="Open ${e(s.name)}">${img(s.image||'abyss','',s.alt||s.name+' concept artwork')}<span class="art-shade"></span>${plateSvg(s)}<span class="art-type">${e(s.type)}</span><span class="art-open">${ic('plus')}</span></button><div class="species-card-body"><div class="card-topline"><span class="micro-label">${e(findBiome(s.biome)?.short)}</span><button class="icon-button compare-toggle ${ui.compare.includes(s.id)?'selected':''}" data-compare="${e(s.id)}" aria-label="${ui.compare.includes(s.id)?'Remove':'Add'} ${e(s.name)} ${ui.compare.includes(s.id)?'from':'to'} comparison" aria-pressed="${ui.compare.includes(s.id)}">${ic(ui.compare.includes(s.id)?'check':'compare')}</button></div><button class="text-title" data-species="${e(s.id)}"><h3>${e(s.name)}</h3></button><p>${e(s.subtitle||s.role)}</p><div class="card-bottom">${badge(s.status)}<span>${e(s.role)}</span></div></div></article>`;}
+function speciesCard(s,compact=false){return `<article class="species-card ${compact?'compact':''}"><button class="card-art${plateLabels(s.id)?' has-plate':''}" data-species="${e(s.id)}" aria-label="Open ${e(s.name)}">${img(s.image||'abyss','',s.alt||s.name+' concept artwork')}<span class="art-shade"></span>${plateSvg(s)}<span class="art-type">${e(s.type)}</span><span class="art-open">${ic('plus')}</span></button><div class="species-card-body"><div class="card-topline"><span class="micro-label">${e(findBiome(s.biome)?.short)}</span><button class="icon-button compare-toggle ${ui.compare.includes(s.id)?'selected':''}" data-compare="${e(s.id)}" aria-label="${ui.compare.includes(s.id)?'Remove':'Add'} ${e(s.name)} ${ui.compare.includes(s.id)?'from':'to'} comparison" aria-pressed="${ui.compare.includes(s.id)}">${ic(ui.compare.includes(s.id)?'check':'compare')}</button></div><button class="text-title" data-species="${e(s.id)}"><h3>${e(s.name)}</h3></button><p>${e(s.subtitle||s.role)}</p><div class="card-bottom">${badge(s.status)}<span>${e(s.role)}</span></div></div></article>`;}
 function nextPanel(){const q=nextTask();if(!q)return `<section class="glass next-panel"><div class="panel-overline">${ic('spark')} NEXT DESIGN</div><h2>A little space to discover.</h2><p>All available questions are resolved. Add a question or unblock a dependent task.</p><button class="button lavender full" data-action="new-question">${ic('plus')} Add a question</button></section>`;const checks=state.taskChecks[q.id]||[];return `<section class="glass next-panel"><div class="next-glow"></div><div class="panel-overline">${ic('spark')} NEXT DESIGN <span class="focus-pill">ONE THING AT A TIME</span></div><span class="task-topic">${e(q.category)} <span>·</span> ${e(findBiome(q.biome)?.short||'Nacreth')}</span><h2>${e(q.title)}</h2><p>${e(q.description)}</p><div class="task-deliverable"><span>YOUR FINISH LINE</span><p>${e(q.deliverable)}</p></div><div class="focus-progress"><span>${checks.length} of ${q.steps.length} steps</span><span>Focused session</span></div><div class="progress-track"><i style="width:${q.steps.length?checks.length/q.steps.length*100:0}%"></i></div><button class="button lavender full" data-task="${e(q.id)}">${ic(state.activeTask===q.id?'edit':'spark')}${state.activeTask===q.id?'Continue design':'Begin design'}</button><button class="text-button full" data-nav="research">View research queue</button></section>`;}
 function overviewView(){return `${pageHead('YOUR WORLD, IN PROGRESS','The living atlas.','Follow the connections. Give every strange thing a reason to exist.',primary('New entry','new-species'))}<section class="hero"><img src="assets/vesperid-lagoon.webp" alt="Vesperids gathered in a luminous tidal lagoon below their terraced garden city" fetchpriority="high"><div class="hero-shade"></div><div class="hero-content"><span class="hero-kicker"><i></i> NACRETH FIELD STATION</span><h2>Beauty is an<br>adaptation.</h2><p>An ocean of possibilities.<br>One interconnected world.</p><button class="button glass-button" data-nav="biomes">${ic('globe')} Explore Nacreth</button></div><div class="hero-caption"><span>THE OPALINE TIDAL REEFS</span><small>Where the Vesperid story begins</small></div><div class="hero-coordinates">NACREVOID / XENOBIOLOGY ARCHIVE</div></section><div class="stat-strip">${[[state.species.length,'Species & organisms','leaf'],[state.biomes.length,'Connected biomes','globe'],[state.lineages.length,'Working lineages','branch'],[state.questions.filter(q=>!completed(q)).length,'Open questions','question']].map(([n,l,i])=>`<div class="stat">${ic(i)}<strong>${n.toString().padStart(2,'0')}</strong><span>${l}</span></div>`).join('')}</div><div class="dashboard-grid"><div><div class="section-heading"><div><p class="eyebrow">FROM YOUR FIELD ARCHIVE</p><h2>Familiar life. Stranger possibilities.</h2></div><button class="text-button" data-nav="species">View all species</button></div><div class="featured-grid">${state.species.filter(s=>['vesperid','veilmouth','lucent-bloom'].includes(s.id)).map(s=>speciesCard(s,true)).join('')}</div><div class="section-heading system-heading"><h2>See the connections</h2><span class="muted">Everything belongs somewhere.</span></div><div class="systems-grid"><button class="system-card" data-nav="lineages"><span class="system-icon">${ic('branch')}</span><div><h3>From ancestor to adaptation</h3><p>Explore lineages & food webs</p></div>${ic('plus')}</button><button class="system-card" data-nav="expeditions"><span class="system-icon">${ic('compass')}</span><div><h3>Into the Violet Abyss</h3><p>${state.expeditions.length} expedition concepts</p></div>${ic('plus')}</button></div></div><div>${nextPanel()}<button class="canon-note" data-nav="culture">${ic('shield')}<span><strong>Wonder, with clear boundaries.</strong><small>Canon, biological models, and cultural lore stay distinct.</small></span>${ic('plus')}</button></div></div>`;}
 function selectControl(label,key,values,current){return `<label class="filter-select"><span class="sr-only">${label}</span><select data-filter="${key}" aria-label="${label}"><option value="all">${label}</option>${values.map(v=>{const val=typeof v==='string'?v:v.id;const name=typeof v==='string'?v:v.name;return `<option value="${e(val)}" ${current===val?'selected':''}>${e(name)}</option>`;}).join('')}</select>${ic('chevron')}</label>`;}
