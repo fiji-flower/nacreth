@@ -17,3 +17,4 @@
 /* Supplied anatomical plates: the species sheet shows the whole 3:2 diagram,
    never the usual 280 px crop. Cards keep the clean portrait. */
 .detail-art.plate{height:auto;aspect-ratio:3/2}
+.plate-link{display:block;height:100%;cursor:zoom-in}

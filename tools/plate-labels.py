@@ -61,9 +61,9 @@ PLATES = {
         "size": 19.4,
         "labels": [
             ("FRUITING BODY", 952, 146, "right", (706, 127)),
-            ("FINE STALKS", 48, 236, "left", (264, 246)),
+            ("FINE STALKS", 48, 236, "left", (259, 246)),
             ("LUMINOUS THREADS", 48, 356, "left", (303, 316)),
-            ("MANGROVE ROOT", 700, 432, "left", (575, 410)),
+            ("MANGROVE ROOT", 700, 432, "left", (515, 462)),
         ],
     },
 }
