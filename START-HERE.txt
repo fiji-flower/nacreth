@@ -1,0 +1,36 @@
+NACRETH · THE LIVING ATLAS
+Downloadable website — published version 1
+
+OPEN ON YOUR COMPUTER
+1. Extract the entire ZIP into one folder.
+2. Open index.html in Chrome, Edge, or Firefox.
+Keep index.html, app.js, seed.js, styles.css, and the assets folder together.
+No installation or build step is needed. Artwork and fonts are included.
+External reference links need an internet connection.
+
+YOUR SAVED EDITS
+This download contains the published website and its original starting data.
+Edits saved inside the online site's browser storage are not bundled here.
+To transfer those edits, open the existing online site and choose:
+Archive & backups > Export full archive.
+Then open this downloaded website and choose:
+Archive & backups > Import backup.
+Import replaces the current archive in that browser after confirmation.
+
+Browser-local saving can vary for files opened directly from disk. Keep JSON
+backups using Export full archive. Data does not sync between devices or URLs.
+
+GITHUB PAGES
+Upload the extracted contents (not the ZIP) to your repository so index.html
+is at the top level of the chosen publishing folder. This is a static website.
+The download does not include the original host's private access controls;
+choose your destination's access settings deliberately.
+
+EDITABLE FILES
+index.html — page entry point
+styles.css — layout, colors, and typography
+app.js — interactions and browser saving
+seed.js — initial world data
+assets/ — artwork, fonts, and icon
+
+The website code and artwork are unchanged from published version 1.
