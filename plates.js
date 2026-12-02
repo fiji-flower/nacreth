@@ -1,4 +1,5 @@
-/* Anatomical labels for the two supplied plates.
+/* Anatomical labels for the two supplied plates, keyed by artwork id
+   (the seed's `image` field), so labels follow the picture, not the record.
    Coordinates are in the artwork's 1000 x 667 space: x/y is the text baseline,
    `to` is the part being labelled, and `pan` is the nudge (in those same units)
    the label takes toward its part while it is highlighted.
