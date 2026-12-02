@@ -60,7 +60,7 @@ function initPlates(){
       if(g.dataset.wired)return;
       g.dataset.wired='1';
       g.addEventListener('pointerenter',()=>focus(true));
-      g.addEventListener('pointerleave',()=>{focus(false);if(matchMedia('(hover:hover)').matches)g.classList.remove('is-active');});
+      g.addEventListener('pointerleave',ev=>{focus(false);if(ev.pointerType==='mouse')g.classList.remove('is-active');});
     });
   });
 }
