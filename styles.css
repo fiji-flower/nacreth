@@ -35,3 +35,5 @@
 .plate-item:hover .plate-ring,.plate-item.is-active .plate-ring{animation:plate-ring 1.7s ease-out infinite}
 @keyframes plate-pulse{0%,100%{opacity:.78}50%{opacity:1}}
 @keyframes plate-ring{0%{transform:scale(.5);opacity:.9}70%{transform:scale(3.4);opacity:0}100%{opacity:0}}
+
+@media(max-width:760px){.plate-text{font-size:24px;letter-spacing:.09em}}

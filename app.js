@@ -2,7 +2,7 @@
 const STORAGE_KEY='nacreth-living-atlas-v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
 let storageIssue=false;
-const ART_REVISION=4;
+const ART_REVISION=5;
 let state=clone(window.NACRETH_SEED);
 state.artRevision=ART_REVISION;
 function migrateArt(){
@@ -45,6 +45,10 @@ function migrateArt(){
     adopt('vent-mat','abyss');
     adoptText('vent-mat','visual','Thin violet-silver films across vent rock');
     adoptText('vent-mat','visual','Thin violet-silver films; landscape reference only');
+  }
+  if(rev<5){
+    adoptText('shelltower','size','8–14 m in art · feasibility unresolved');
+    adoptText('shelltower','size','0.2–1 m · proposed');
   }
   state.artRevision=ART_REVISION;
   return true;
