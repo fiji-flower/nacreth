@@ -20,7 +20,7 @@ window.NACRETH_PLATES = {
     { text: 'FEEDING FILAMENTS', x: 48, y: 300, align: 'left', to: [370, 295], pan: [7, -3] },
     { text: 'ATTACHMENT DISC', x: 48, y: 500, align: 'left', to: [545, 543], pan: [8, 5] },
     { text: 'HOST SURFACE', x: 48, y: 560, align: 'left', to: [300, 530], pan: [6, 3] },
-    { text: 'SIGNAL STALKS', x: 952, y: 160, align: 'right', to: [640, 213], pan: [-7, 4] },
+    { text: 'SIGNAL STALKS', x: 952, y: 160, align: 'right', to: [637, 202], pan: [-7, 4] },
     { text: 'PETAL-LIKE LOBES', x: 952, y: 300, align: 'right', to: [655, 300], pan: [-7, 2] }
   ],
   'hollow-orchid': [
