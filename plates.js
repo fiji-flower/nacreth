@@ -1,4 +1,4 @@
-/* Anatomical labels for the two supplied plates, keyed by artwork id
+/* Diagram labels for the supplied plates, keyed by artwork id
    (the seed's `image` field), so labels follow the picture, not the record.
    Coordinates are in the artwork's 1000 x 667 space: x/y is the text baseline,
    `to` is the part being labelled, and `pan` is the nudge (in those same units)
@@ -15,5 +15,26 @@ window.NACRETH_PLATES = {
     { text: 'FINE STALKS', x: 48, y: 244, align: 'left', to: [259, 246], pan: [7, 0] },
     { text: 'LUMINOUS THREADS', x: 48, y: 364, align: 'left', to: [303, 316], pan: [7, -4] },
     { text: 'MANGROVE ROOT', x: 700, y: 440, align: 'left', to: [515, 462], pan: [-7, 5] }
+  ],
+  bloomleech: [
+    { text: 'FEEDING FILAMENTS', x: 48, y: 300, align: 'left', to: [370, 295], pan: [7, -3] },
+    { text: 'ATTACHMENT DISC', x: 48, y: 500, align: 'left', to: [545, 478], pan: [8, 5] },
+    { text: 'HOST SURFACE', x: 48, y: 560, align: 'left', to: [300, 530], pan: [6, 3] },
+    { text: 'SIGNAL STALKS', x: 952, y: 160, align: 'right', to: [700, 190], pan: [-7, 4] },
+    { text: 'PETAL-LIKE LOBES', x: 952, y: 300, align: 'right', to: [655, 300], pan: [-7, 2] }
+  ],
+  'hollow-orchid': [
+    { text: 'CLOSING LOBES', x: 48, y: 200, align: 'left', to: [350, 192], pan: [7, -2] },
+    { text: 'LEAF ROSETTE', x: 48, y: 470, align: 'left', to: [310, 465], pan: [6, 2] },
+    { text: 'ANCHOR ROOTS', x: 48, y: 580, align: 'left', to: [420, 590], pan: [8, 4] },
+    { text: 'LUMINOUS THROAT', x: 952, y: 140, align: 'right', to: [555, 148], pan: [-6, 3] },
+    { text: 'HOLLOW FLORAL TRAP', x: 952, y: 250, align: 'right', to: [585, 245], pan: [-7, -3] },
+    { text: 'GLANDULAR INTERIOR', x: 952, y: 340, align: 'right', to: [610, 302], pan: [-6, 4] }
+  ],
+  mindlace: [
+    { text: 'SPORE CAPSULE', x: 48, y: 180, align: 'left', to: [320, 225], pan: [6, 4] },
+    { text: 'FILAMENT NETWORK', x: 48, y: 400, align: 'left', to: [420, 400], pan: [7, 2] },
+    { text: 'LUMINOUS CORE', x: 952, y: 320, align: 'right', to: [520, 325], pan: [-7, 1] },
+    { text: 'EXTRUDING HYPHAE', x: 952, y: 190, align: 'right', to: [680, 150], pan: [-7, -4] }
   ]
 };

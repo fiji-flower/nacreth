@@ -2,18 +2,30 @@
 const STORAGE_KEY='nacreth-living-atlas-v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
 let storageIssue=false;
-const ART_REVISION=2;
+const ART_REVISION=3;
 let state=clone(window.NACRETH_SEED);
 state.artRevision=ART_REVISION;
 function migrateArt(){
-  if((state.artRevision||0)>=ART_REVISION)return false;
-  (window.NACRETH_SEED?.species||[]).forEach(seed=>{
-    if(seed.id!=='petalworm'&&seed.id!=='echo-fungus')return;
-    const s=state.species.find(x=>x.id===seed.id);
-    if(!s)return;
+  const rev=state.artRevision||0;
+  if(rev>=ART_REVISION)return false;
+  const seeds=window.NACRETH_SEED?.species||[];
+  const adopt=(id,from)=>{
+    const s=state.species.find(x=>x.id===id),seed=seeds.find(x=>x.id===id);
+    if(!s||!seed||s.image!==from)return;
+    s.image=seed.image;
+    if(seed.alt)s.alt=seed.alt;
+  };
+  if(rev<2)['petalworm','echo-fungus'].forEach(id=>{
+    const s=state.species.find(x=>x.id===id),seed=seeds.find(x=>x.id===id);
+    if(!s||!seed)return;
     s.image=seed.image;
     if(seed.alt)s.alt=seed.alt;
   });
+  if(rev<3){
+    adopt('hollow-orchid','hollow-orchid');
+    adopt('bloomleech','hollow-orchid');
+    adopt('mindlace','lucent-bloom');
+  }
   state.artRevision=ART_REVISION;
   return true;
 }
