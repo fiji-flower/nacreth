@@ -1,24 +1,20 @@
 #!/usr/bin/env python3
-"""Bake textbook-style anatomical labels onto the supplied species portraits.
+"""Render the labelled anatomical plates for the supplied species portraits.
 
-The two supplied portraits (Petalworm, Echo Fungus) are published as labelled
-plates. Labels are drawn into the WebP itself, so the card grid and the detail
-sheet show the same diagram.
+The card grid keeps the clean supplied portrait (`assets/<id>.webp`); the
+species sheet shows the labelled plate (`assets/<id>-plate.webp`) whole, at its
+full 3:2 ratio. Labels name only parts the entry's anatomy/visual lines already
+describe and that the picture clearly shows.
 
-  python3 tools/plate-labels.py            # writes assets/<id>.webp
-  cp assets/petalworm.webp assets/echo-fungus.webp review/portraits/
+  python3 tools/plate-labels.py
 
-Inputs are the unlabelled originals in review/portraits/source/ (kept out of
-the repository), never assets/, so re-running never labels a labelled file.
-Requires Pillow and fontTools (`pip install pillow fonttools brotli`).
-
-Labels name only parts that the entry's anatomy/visual lines already describe
-and that the picture clearly shows. Placement respects both crops in
-styles.css: the species card (cover, 3:2 at >=330 px wide) and the detail
-sheet, which shows the plate uncropped via .detail-art.plate.
+Inputs are the published portraits, outputs are new files, so this is safe to
+re-run and reproducible from a clone. Requires Pillow and fontTools:
+`pip install pillow fonttools brotli`.
 """
 import math
 import os
+import tempfile
 
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -26,10 +22,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 S = 2  # supersample factor
 INK = (247, 239, 226)
 FONT_WOFF = "assets/atlas-medium.woff2"  # the site's own typeface
-FONT_TTF = "/tmp/nacreth-plates/atlas-medium.ttf"
+FONT_TTF = os.path.join(tempfile.gettempdir(), "nacreth-plates", "atlas-medium.ttf")
 TRACK = 0.105  # letter-spacing, as a fraction of the font size
-SRC = "review/portraits/source"
-OUT = "assets"
+SRC = "assets"
+SUFFIX = "-plate"
 
 if not os.path.exists(FONT_TTF):
     os.makedirs(os.path.dirname(FONT_TTF), exist_ok=True)
@@ -38,15 +34,11 @@ if not os.path.exists(FONT_TTF):
     face.save(FONT_TTF)
 
 
-def tracked_width(font, text, track):
-    return sum(font.getlength(c) for c in text) + track * max(len(text) - 1, 0)
-
-
 def text_plate(text, font, track):
     """Render one label as a tight RGBA bitmap (letterspaced, no padding)."""
     pad = 8
-    w = int(math.ceil(tracked_width(font, text, track))) + pad * 2
-    img = Image.new("RGBA", (w, int(font.size * 1.8)), (0, 0, 0, 0))
+    width = sum(font.getlength(c) for c in text) + track * max(len(text) - 1, 0)
+    img = Image.new("RGBA", (int(math.ceil(width)) + pad * 2, int(font.size * 1.8)), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     x = float(pad)
     for ch in text:
@@ -85,7 +77,7 @@ def render(name, spec, out_path):
     track = size * TRACK
     font = ImageFont.truetype(FONT_TTF, int(round(size)))
 
-    # ---- soft edge vignette so ivory type stays legible in the corners ----
+    # ---- soft edge vignette so ivory type stays legible near the frame ----
     vig = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(vig)
     pad = int(W * 0.05)
@@ -98,9 +90,9 @@ def render(name, spec, out_path):
     items = []
     for text, x, y, align, anchor in spec["labels"]:
         bitmap = text_plate(text, font, track)
-        bx, by = int(x * S), int(y * S)
+        bx = int(x * S)
         left = bx if align == "left" else bx - bitmap.width
-        items.append(dict(bitmap=bitmap, left=left, top=by - bitmap.height // 2,
+        items.append(dict(bitmap=bitmap, left=left, top=int(y * S) - bitmap.height // 2,
                           anchor=(anchor[0] * S, anchor[1] * S)))
 
     # ---- soft pool of shade behind each label (never a visible box) ----
@@ -157,4 +149,4 @@ def render(name, spec, out_path):
 
 if __name__ == "__main__":
     for name, spec in PLATES.items():
-        render(name, spec, f"{OUT}/{name}.webp")
+        render(name, spec, f"{SRC}/{name}{SUFFIX}.webp")

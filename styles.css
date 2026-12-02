@@ -14,7 +14,6 @@
 @media(max-width:760px){.sidebar{visibility:hidden}.sidebar.open{visibility:visible}}
 .food-node text{font-size:16px}.tree-node text{font-size:16px}.tree-node .tree-sub{font-size:12px}.food-edge{stroke:#ad9ad29e}.food-edge.parasitic{stroke:#ce8eb5a3}
 
-/* Supplied anatomical plates: show the whole diagram in the detail sheet, and
-   keep species cards wide enough that their baked labels are never sliced. */
+/* Supplied anatomical plates: the species sheet shows the whole 3:2 diagram,
+   never the usual 280 px crop. Cards keep the clean portrait. */
 .detail-art.plate{height:auto;aspect-ratio:3/2}
-@media(max-width:760px){.species-grid,.biome-species{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}}
